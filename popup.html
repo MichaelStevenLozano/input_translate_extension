@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Input Translate</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <img class="logo" src="icons/icon48.png" alt="" width="34" height="34">
+    <div class="heading">
+      <h1>Input Translate</h1>
+      <p class="direction" id="directionLabel">Español → Inglés</p>
+    </div>
+    <label class="switch" title="Activar o desactivar la extensión">
+      <input type="checkbox" id="enabled" aria-label="Activar extensión">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main class="content">
+    <section class="languages" aria-label="Idiomas">
+      <div class="field">
+        <label for="sourceLang">Origen</label>
+        <select id="sourceLang"></select>
+      </div>
+      <button id="swap" class="swap" type="button" title="Intercambiar idiomas" aria-label="Intercambiar idiomas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10l-3-3 1.4-1.4L20.8 8l-5.4 5.4L14 12l3-3H7V7zm10 10H7l3 3-1.4 1.4L3.2 16l5.4-5.4L10 12l-3 3h10v2z"/></svg>
+      </button>
+      <div class="field">
+        <label for="targetLang">Destino</label>
+        <select id="targetLang"></select>
+      </div>
+    </section>
+
+    <section class="option-row">
+      <div class="option-text">
+        <label class="option-title" for="autoTranslate">Traducción automática</label>
+        <p class="hint">Traduce al dejar de escribir, sin pulsar el icono.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="autoTranslate" aria-label="Traducción automática">
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <button id="translateBtn" class="primary" type="button">
+      <span class="primary-label">Traducir campo activo</span>
+    </button>
+
+    <p class="notice" id="notice" hidden></p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="footer">
+    <p>Clic en el icono azul del campo para traducir.</p>
+    <p>Mayús+clic en el icono: copiar la traducción.</p>
+    <p>Atajo: <kbd id="shortcut">—</kbd></p>
+  </footer>
+
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
